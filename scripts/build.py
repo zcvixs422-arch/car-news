@@ -130,6 +130,7 @@ def weekly_body(issue):
         for i, s in enumerate(issue["sources"], 1))
     return (f'<p class="lead">{escape(issue["lead"])}</p>'
             f"<section><h2>今週のポイント</h2>{points}</section>"
+            '<div class="ad" id="ad-weekly" hidden></div>'
             '<section><h2>各社の動きを比べる</h2><div class="scroll"><table><thead><tr><th scope="col">企業</th>'
             '<th scope="col">分類</th><th scope="col">内容</th><th scope="col">段階</th><th scope="col">出典</th></tr></thead>'
             f"<tbody>{rows}</tbody></table></div></section>"

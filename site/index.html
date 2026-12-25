@@ -14,6 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Hiragino
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.4;font-weight:700;text-wrap:pretty;word-break:auto-phrase}h2{font-size:24px}
 a{color:inherit}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}.m{color:var(--mute);font-size:14px}
+.ad{min-height:120px;padding-block:20px;text-align:center}.ad::before{content:"広告";display:block;margin-bottom:6px;color:var(--mute);font-size:12px}
 .sign{background:var(--sign);color:#fff;border-radius:8px;padding:24px 26px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff}.sign :focus-visible{outline-color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -51,6 +52,8 @@ header{background:var(--soft);padding-block:22px}
 #list strong,#lead strong{color:var(--link)}
 @media(max-width:760px){#list{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- 広告の枠。入れるまで hidden のままにする(READMEの「広告を入れる」) -->
+<div class="w ad" id="ad-top" hidden></div>
 <section class="w new"><h2 id="ttl">すべてのニュース</h2>
 <div class="bar"><input id="q" type="search" placeholder="メーカーや国名で検索" aria-label="キーワード検索"><select id="topic" aria-label="話題"><option value="">すべての話題</option></select><button id="reset" type="button">絞り込みを解除</button></div>
 <p class="m" id="cnt" aria-live="polite">ニュースを読み込んでいます</p><div id="list"></div></section>
@@ -62,6 +65,7 @@ header{background:var(--soft);padding-block:22px}
 #dates{list-style:none;margin:14px 0 0;padding:0}#dates li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid light-dark(#c9cdd1,#43484c)}#dates b{font-weight:500}#dates small{display:block;font-size:14px;color:var(--mute)}
 @media(max-width:760px){.data .w{grid-template-columns:minmax(0,1fr)}}footer{padding-block:24px 40px}
 </style>
+<div class="w ad" id="ad-bottom" hidden></div>
 <section class="data"><div class="w"><div><h2>11月の新車販売、東南アジアで明暗</h2><p class="m">前年同月比</p><div id="bars"></div><p class="m" style="margin-top:14px">出典：MarkLines、Nikkei Asia、FCAI、Auto News Asia。集計範囲は国ごとに異なります。</p></div>
 <div><h2>これからの予定</h2><ul id="dates"></ul></div></div></section></main>
 <footer class="w m">見出しと要約は、公開されている記事や見出し一覧をもとにAIが日本語でまとめたものです。日付は掲載日で、一部は一覧ページへのリンクです。重要な判断の前には元記事を確認してください。　<a href="hmi/">HMI週間まとめ</a></footer>
