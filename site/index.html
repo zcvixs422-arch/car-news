@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>世界の自動車ニュース</title>
+<meta name="claude:search" content="世界10地域の自動車ニュースを日本語の短い要約でまとめたニュースサイト。高速道路の案内標識から地域を選び、話題、キーワード、HMI関連だけで絞り込み、元記事へ移動できる。主要国の販売増減グラフと今後の予定も掲載。Car news digest, automotive headlines.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#17191b,#f1f2f0);--mute:light-dark(#575c60,#abb0b2);--line:light-dark(#d5d8d8,#383c3f);--green:#00694a;--link:light-dark(#00694a,#6fd3ad);--road:#2b2e31;--yel:#ffd400;--sky1:light-dark(#8fcdf0,#0e1c33);--sky2:light-dark(#e6f4fa,#3a4c69);--hill:light-dark(#6f9f8d,#16283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:pretty}h2{font-size:clamp(24px,3.4vw,32px)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}.m{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 72%);padding-top:clamp(18px,3vw,34px)}
+.gan{position:relative;z-index:1}
+.sign{background:var(--green);color:#fff;border-radius:14px;padding:clamp(16px,2.6vw,30px);box-shadow:inset 0 0 0 4px var(--green),inset 0 0 0 7px #fff,0 8px 0 #0003}
+.sign h1{font-size:clamp(30px,5.2vw,50px);line-height:1.1}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;margin-bottom:16px}
+#regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#regions button{min-height:58px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;font-weight:700;font-size:17px;line-height:1.25;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;cursor:pointer}
+#regions button:hover{background:#ffffff38}#regions button[aria-pressed=true]{background:var(--yel);color:#17191b}
+#hmi{width:100%;margin-top:10px;min-height:58px;border:2px solid #fff;border-radius:8px;background:none;color:#fff;font-weight:700;font-size:18px;line-height:1.35;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;cursor:pointer}
+#hmi:hover{background:#ffffff1f}#hmi[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#17191b}#hmi small{display:block;font-size:14px;font-weight:500}#hmi b{font-size:22px;font-weight:900}
+#regions button:disabled{opacity:.5;cursor:default}#regions b{font-size:22px;font-weight:900}
+.road{display:block;width:100%;height:clamp(120px,19vw,230px);margin-top:-14px}
+@media(max-width:820px){#regions{grid-template-columns:repeat(2,minmax(0,1fr))}#regions button{font-size:15px;min-height:50px}}
+</style>
+<header><div class="w gan"><div class="sign"><div class="top"><h1>世界の自動車ニュース</h1><span id="upd"></span></div><div id="regions" aria-label="地域で絞り込む"></div><button id="hmi" type="button" aria-pressed="false"><span>HMI関連だけを見る<small>画面、HUD、音声操作、スイッチ、車載OS</small></span><b></b></button></div></div>
+<svg class="road" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 120Q160 60 330 104T680 92T980 98T1200 74V220H0Z" fill="var(--hill)"/>
+<path d="M150 0h16v220h-16zM1034 0h16v220h-16z" fill="#8b9296"/><path d="M160 0h6v220h-6zM1044 0h6v220h-6z" fill="#666d71"/>
+<path d="M540 112h120L1330 220H-130Z" fill="var(--road)"/>
+<path d="M545 112h4L-60 220h-34zM651 112h4L1294 220h-34z" fill="#fff"/>
+<path d="M598 116h4l1 12h-6zM596 136h8l2 20h-12zM592 168h16l5 52h-26z" fill="var(--yel)"/>
+<g transform="translate(395 146)"><ellipse cx="62" cy="59" rx="70" ry="7" fill="#0006"/><path d="M8 28Q12 22 24 20L36 3Q40 0 48 0H78Q86 0 90 3L102 20Q114 22 117 28V50H8Z" fill="#d8232a"/><path d="M32 20 41 6H85L94 20Z" fill="#1d2d3a"/><path d="M8 36H117V50H8Z" fill="#a3161d"/><path d="M12 26h20v7H12zM93 26h20v7H93z" fill="#ff8b7a"/><path d="M44 36h37v9H44z" fill="#fff"/><path d="M12 48h20v11H12zM93 48h20v11H93z" fill="#111"/></g>
+<g transform="translate(690 122) scale(.62)"><ellipse cx="62" cy="59" rx="70" ry="7" fill="#0006"/><path d="M8 28Q12 22 24 20L34 1Q38-3 48-3H78Q88-3 92 1L102 20Q114 22 117 28V50H8Z" fill="#f4f5f3"/><path d="M32 20 40 4H86L94 20Z" fill="#1d2d3a"/><path d="M8 38H117V50H8Z" fill="#c2c8c8"/><path d="M12 26h22v6H12zM91 26h22v6H91z" fill="#fff3a8"/><path d="M12 48h20v11H12zM93 48h20v11H93z" fill="#111"/></g>
+</svg></header>
+<style>
+#lead{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:0 40px;padding-block:clamp(26px,4vw,48px)}
+#lead article{padding-block:18px;border-top:2px solid var(--ink)}#lead article:first-child{grid-row:1/3}
+#lead h3{font-size:22px;margin:4px 0 8px}#lead article:first-child h3{font-size:clamp(28px,4vw,42px);line-height:1.28}
+#lead article:first-child p{font-size:17px;max-width:36em}
+#lead a,#list a{text-decoration:none}#lead a:hover,#list a:hover{text-decoration:underline;text-underline-offset:4px}
+.flag{background:var(--yel);color:#17191b;border-radius:4px;padding:1px 8px;font-size:13px;font-weight:700}
+@media(max-width:760px){#lead{grid-template-columns:minmax(0,1fr)}#lead article:first-child{grid-row:auto}}
+</style>
+<main><section class="w" id="lead" aria-label="主要ニュース"></section>
+<style>
+.new{padding-bottom:clamp(32px,5vw,64px)}.bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.bar input,.bar select,.bar button{min-height:44px;border:1.5px solid var(--mute);border-radius:8px;background:var(--bg);padding:6px 12px;font-size:16px}
+.bar input{flex:1 1 220px}.bar button{cursor:pointer;font-weight:700}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+#list article{border-top:1px solid var(--line);padding:16px 0 18px}#list h3{font-size:18px;font-weight:700;margin:2px 0 4px}#list p{font-size:15px}
+#list strong,#lead strong{color:var(--link)}
+@media(max-width:760px){#list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w new"><h2 id="ttl">すべてのニュース</h2>
+<div class="bar"><input id="q" type="search" placeholder="メーカーや国名で検索" aria-label="キーワード検索"><select id="topic" aria-label="話題"><option value="">すべての話題</option></select><button id="reset" type="button">絞り込みを解除</button></div>
+<p class="m" id="cnt" aria-live="polite">ニュースを読み込んでいます</p><div id="list"></div></section>
+<style>
+.data{background:var(--road);color:#fff;padding-block:clamp(32px,5vw,60px)}.data .w{display:grid;grid-template-columns:1.2fr 1fr;gap:40px clamp(32px,6vw,80px)}
+.data .m{color:#c3c8ca}.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;align-items:center;gap:10px;margin-top:10px}
+.tr{position:relative;height:22px}.tr::after{content:"";position:absolute;left:62%;top:-5px;bottom:-5px;width:2px;background:#fff}.tr i{position:absolute;top:0;bottom:0;background:#fff}.tr i.n{background:var(--yel)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+#dates{list-style:none;margin:14px 0 0;padding:0}#dates li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #5b6064}#dates b{color:var(--yel)}#dates small{display:block;font-size:14px;color:#c3c8ca}
+@media(max-width:760px){.data .w{grid-template-columns:minmax(0,1fr)}}footer{padding-block:24px 40px}
+</style>
+<section class="data"><div class="w"><div><h2>11月の新車販売、東南アジアで明暗</h2><p class="m">前年同月比</p><div id="bars"></div><p class="m" style="margin-top:14px">出典：MarkLines、Nikkei Asia、FCAI、Auto News Asia。集計範囲は国ごとに異なります。</p></div>
+<div><h2>これからの予定</h2><ul id="dates"></ul></div></div></section></main>
+<footer class="w m">見出しと要約は、公開されている記事や見出し一覧をもとにAIが日本語でまとめたものです。日付は掲載日で、一部は一覧ページへのリンクです。重要な判断の前には元記事を確認してください。</footer>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),U=u=>/^https:\/\//.test(u)?E(u):'#';
+const R=['日本','中国','韓国','東南アジア','インド','北米','欧州','中南米','中東・アフリカほか','オセアニア'];
+let N=[],reg='',hmi=false;const KEY='carnews-hmi';
+const MD=d=>String(d??'').slice(5).replace('-','/');
+const card=n=>`<article><div class="m"><strong>${E(n.r)}</strong>　${E(n.t)}　${E(MD(n.d))}${n.x?`　HMI：${E(n.x)}`:''}${n.f?` <span class="flag">${E(n.f)}</span>`:''}</div><h3><a href="${U(n.u)}" target="_blank" rel="noopener">${E(n.h)}</a></h3><p>${E(n.s)}</p><div class="m">${E(n.n)}</div></article>`;
+const draw=()=>{
+ const q=$('q').value.trim().toLowerCase(),t=$('topic').value,on=reg||q||t||hmi;
+ const L=N.filter(n=>(on||!n.k)&&(!hmi||n.x)&&(!reg||n.r===reg)&&(!t||n.t===t)&&(!q||(n.h+n.s+n.r+n.t+n.n+(n.x?'hmi'+n.x:'')).toLowerCase().includes(q))).sort((a,b)=>b.d.localeCompare(a.d));
+ $('ttl').textContent=hmi?(reg?reg+'の':'')+'HMI関連ニュース':reg?reg+'のニュース':on?'絞り込み結果':'すべてのニュース';
+ $('cnt').textContent=L.length?`${L.length}件を新しい順に表示`:'該当するニュースがありません。条件を変えてみてください。';
+ $('list').innerHTML=L.map(card).join('');$('lead').hidden=!!on;$('lead').style.display=on?'none':'';
+ $('reset').style.display=on?'':'none';
+ $('regions').querySelectorAll('button').forEach(b=>{const c=N.filter(n=>n.r===b.dataset.r&&(!hmi||n.x)).length;b.setAttribute('aria-pressed',b.dataset.r===reg);b.lastChild.textContent=c;b.disabled=!c&&b.dataset.r!==reg});
+ $('hmi').setAttribute('aria-pressed',hmi);$('hmi').lastChild.textContent=N.filter(n=>n.x).length;
+};
+$('regions').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;reg=reg===b.dataset.r?'':b.dataset.r;draw();if(reg)$('ttl').scrollIntoView({block:'start'})});
+const setH=v=>{hmi=v;try{localStorage.setItem(KEY,v?1:'')}catch{}};
+$('hmi').addEventListener('click',()=>{setH(!hmi);draw();if(hmi)$('ttl').scrollIntoView({block:'start'})});
+addEventListener('hashchange',()=>{if(location.hash==='#hmi'){setH(true);draw()}});
+$('q').addEventListener('input',draw);$('topic').addEventListener('change',draw);
+$('reset').addEventListener('click',()=>{reg='';setH(false);if(location.hash==='#hmi')location.hash='';$('q').value='';$('topic').value='';draw()});
+fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+ N=D.news;$('upd').textContent=D.updated+'に収集';
+ $('regions').innerHTML=R.map(r=>`<button type="button" data-r="${r}" aria-pressed="false"><span>${r}</span><b>${N.filter(n=>n.r===r).length}</b></button>`).join('');
+ $('topic').insertAdjacentHTML('beforeend',[...new Set(N.map(n=>n.t))].map(t=>`<option>${E(t)}</option>`).join(''));
+ $('lead').innerHTML=N.filter(n=>n.k).sort((a,b)=>a.k-b.k).map(card).join('');
+ $('bars').innerHTML=D.bars.map(([c,v])=>{v=+v;const w=Math.min(Math.abs(v)*1.8,60);return`<div class="row"><span>${E(c)}</span><div class="tr"><i class="${v<0?'n':''}" style="width:${w}%;left:${v<0?62-w:62}%"></i></div><b>${v>0?'+':'−'}${Math.abs(v)}%</b></div>`}).join('');
+ $('dates').innerHTML=D.dates.map(x=>`<li><b>${E(x[0])}</b><div>${E(x[1])}<small>${E(x[2])}</small></div></li>`).join('');
+ try{hmi=!!localStorage.getItem(KEY)}catch{}if(location.hash==='#hmi')hmi=true;
+ draw();
+}).catch(()=>{$('cnt').textContent='ニュースを読み込めませんでした。ページを再読み込みしてください。'});
+}</script></body></html>
