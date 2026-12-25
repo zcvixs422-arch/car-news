@@ -33,12 +33,17 @@ UNCONFIRMED = "未確定の報道"
 STAGES = ("提供中", "搭載予定", "展示・実演", "コンセプト", "規格・評価", "調査・市場")
 
 REQUIRED = ("d", "r", "t", "h", "s", "u", "n")
-OPTIONAL = ("k", "x", "f")
+OPTIONAL = ("k", "x", "f", "p", "pa", "pc")
 MIN_ITEMS, MAX_ITEMS = 20, 80
 MAX_HEADLINE, MAX_SUMMARY = 60, 140
 MAX_AGE, MAX_AGE_HMI = 14, 60
+MAX_CAPTION, MAX_CREDIT = 40, 80
 
 TAG = re.compile(r"<\s*[/!?]?\s*[A-Za-z]|<!--")
+# 写真はWikimedia Commonsの幅960pxの画像だけ。営利利用や加工を禁じるもの(NC、ND)は使わない
+PHOTO = re.compile(r"https://(?:thumb|upload)\.wikimedia\.org/wikipedia/commons/thumb/"
+                   r"[0-9a-f]/[0-9a-f]{2}/[^/\s?#\"<>]+/960px-[^/\s?#\"<>]+")
+CREDIT = re.compile(r"[^／]*[^／\s]／(?:CC0|パブリックドメイン|CC BY(?:-SA)? [1-4]\.[0-9](?: [a-z]{2})?)")
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 UPDATED = re.compile(r"([0-9]{4})年([0-9]{1,2})月([0-9]{1,2})日")
 
@@ -135,6 +140,23 @@ def check_article(item, where, today, collected):
         errors.append(f"{where}: 見出しが{len(item['h'])}字です(上限{MAX_HEADLINE}字)")
     if is_text(item.get("s")) and len(item["s"]) > MAX_SUMMARY:
         errors.append(f"{where}: 要約が{len(item['s'])}字です(上限{MAX_SUMMARY}字)")
+    return errors + check_photo(item, where)
+
+
+def check_photo(item, where):
+    """写真は、画像 p、写っているもの pa、撮影者と利用条件 pc の3つをそろえる。"""
+    if not any(key in item for key in ("p", "pa", "pc")):
+        return []
+    if not all(is_text(item.get(key)) for key in ("p", "pa", "pc")):
+        return [f"{where}: 写真の p、pa、pc は3つともそろえてください"]
+    errors = []
+    if not PHOTO.fullmatch(item["p"]):
+        errors.append(f"{where}: 写真 p はWikimedia Commonsの960pxの画像のURLにしてください")
+    if not CREDIT.fullmatch(item["pc"]):
+        errors.append(f"{where}: 写真 pc は「撮影者／CC BY 4.0」の形で、使える利用条件にしてください")
+    for key, limit in (("pa", MAX_CAPTION), ("pc", MAX_CREDIT)):
+        if len(item[key]) > limit:
+            errors.append(f"{where}: 写真 {key} が{len(item[key])}字です(上限{limit}字)")
     return errors
 
 

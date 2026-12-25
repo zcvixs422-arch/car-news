@@ -78,6 +78,16 @@ class Build(unittest.TestCase):
         self.assertIn("a=1&amp;b=2", html)
         self.assertNotIn("</script", build.json_ld({"x": "</script>"}))
 
+    def test_photo_has_credit_and_source(self):
+        n = {"d": "2027-01-01", "r": "日本", "t": "販売", "h": "h", "s": "s", "u": "https://example.com/", "n": "n"}
+        self.assertNotIn("<figure", build.card(n))
+        n.update(p="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/C.jpg/960px-C.jpg", pa="車", pc="A／CC0")
+        html = build.card(n)
+        self.assertIn("/500px-C.jpg", html)
+        self.assertIn("https://commons.wikimedia.org/wiki/File:C.jpg", html)
+        self.assertIn("A／CC0", html)
+        self.assertIn("/960px-C.jpg", build.card({**n, "k": 1}))
+
     def test_changed_index_is_detected(self):
         with self.assertRaises(ValueError):
             build.build_index("<html></html>", self.data)

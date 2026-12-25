@@ -4,12 +4,13 @@
 <meta name="description" content="$description">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="$canonical">
-<meta property="og:type" content="$og_type"><meta property="og:site_name" content="世界の自動車ニュース">
+<meta property="og:type" content="$og_type"><meta property="og:site_name" content="トピックモーター">
 <meta property="og:title" content="$title"><meta property="og:description" content="$description"><meta property="og:url" content="$canonical">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&amp;text=%E3%83%88%E3%83%94%E3%83%83%E3%82%AF%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC&amp;display=swap">
 <style>$base_css</style>
 <style>
-header{background:var(--soft);padding-block:22px}
-.sign h1{font-size:clamp(25px,3.4vw,36px);margin-block:4px 8px}.sign a{text-underline-offset:4px}
+.panel{background:var(--soft);padding-block:20px}
+.sign h1{font-size:clamp(25px,3.4vw,36px);margin-bottom:8px}
 main{padding-block:clamp(26px,4vw,48px)}main section{margin-top:clamp(28px,4vw,44px)}
 .lead{font-size:18px;max-width:42em}main h3{font-size:20px;margin-bottom:4px}
 main article{border-top:1px solid var(--line);padding:16px 0 18px;max-width:46em}h2+article{margin-top:14px}
@@ -20,7 +21,8 @@ footer{padding-block:24px 40px}
 </style>
 <script type="application/ld+json">$jsonld</script>
 </head><body>
-<header><div class="w"><div class="sign"><a href="$home">世界の自動車ニュース</a><h1>$heading</h1>$subheading</div></div></header>
+<header class="w mast"><div><p class="name"><a href="$home">トピック<b>モーター</b></a></p><p>世界10地域の自動車ニュース</p></div></header>
+<div class="panel"><div class="w"><div class="sign"><h1>$heading</h1>$subheading</div></div></div>
 <main class="w">$body</main>
-<footer class="w m">$footer</footer>
+<footer class="w m"><a href="$home">トップページ</a></footer>
 </body></html>
