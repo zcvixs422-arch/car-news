@@ -6,14 +6,20 @@
 
 公開先: https://zcvixs422-arch.github.io/car-news/
 
+週に1回、車のHMIの動きを比べる「HMI週間まとめ」も公開します: https://zcvixs422-arch.github.io/car-news/hmi/
+
 ## ファイル
 
 | 場所 | 内容 |
 |---|---|
-| `site/` | 公開するファイル(`index.html` が表示、`news.json` がデータ) |
-| `scripts/validate.py` | `news.json` の検査 |
-| `tests/` | 検査プログラムのテスト |
+| `site/` | トップページ(`index.html` が表示、`news.json` がデータ) |
+| `content/hmi/` | HMI週間まとめのデータ。1号につき1ファイル |
+| `templates/page.html` | HMI週間まとめのページのひな形 |
+| `scripts/build.py` | 公開用のファイルを `_site/` に組み立てる |
+| `scripts/validate.py` | データの検査 |
+| `tests/` | プログラムのテスト |
 | `docs/daily.md` | 毎朝の作業手順と、`news.json` の形式 |
+| `docs/weekly.md` | HMI週間まとめの作業手順と、データの形式 |
 | `.github/workflows/` | PRの検査と、Pagesへの公開 |
 
 ## 初期設定
@@ -57,6 +63,16 @@
 
 リンク切れは不合格になりません。検査のログに「警告」として出ます。
 
+## 検索サイトに登録する
+
+GoogleやBingの検索に載ることが、AIの回答で紹介される前提になります。最初に1回だけ行います。登録しても、必ず載るとは限りません。
+
+1. [Google Search Console](https://search.google.com/search-console) を開き、「URLプレフィックス」に `https://zcvixs422-arch.github.io/car-news/` を入れる。
+2. 所有権の確認で「HTMLタグ」を選び、表示されたタグを `site/index.html` の `<head>` の中に加えるPRを作ってマージする。
+3. 公開されたら「確認」を押す。
+4. 「サイトマップ」に `sitemap.xml` を入れて送信する。
+5. [Bing Webmaster Tools](https://www.bing.com/webmasters) では、「Google Search Consoleからインポート」を選ぶ。
+
 ## 公開を取り消す方法
 
 **直前の更新を取り消す(前の内容に戻す)**
@@ -81,9 +97,12 @@ Python 3だけで動きます。追加のインストールは不要です。
 python3 -m unittest discover -s tests      # テスト
 python3 scripts/validate.py                # 検査
 python3 scripts/validate.py --check-links  # 検査とリンク確認
-python3 -m http.server -d site 8000        # http://localhost:8000 で表示
+python3 scripts/build.py                   # 公開用のファイルを _site/ に作る
+python3 -m http.server -d _site 8000       # http://localhost:8000 で表示
 ```
 
 Windowsでは `python3` の代わりに `python` を使います。
+
+公開するときに、`scripts/build.py` が記事をページ本体に書き込みます。JavaScriptを動かさないAIや検索サイトにも、記事が読めるようにするためです。`site/index.html` のJavaScriptにある記事のHTMLの形を変えるときは、`scripts/build.py` も同じ形に直してください。
 
 掲載期間(通常14日、HMI関連60日)は、今日ではなく `news.json` の `updated` の日付から数えます。マージが遅れても公開できるようにするためです。

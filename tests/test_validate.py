@@ -217,6 +217,60 @@ class Whole(Base):
                 self.ng(key)
 
 
+def weekly():
+    return {"from": "2026-12-26", "to": "2027-01-01", "title": "題", "lead": "概要",
+            "points": [{"h": "見出し", "s": "本文", "refs": [1, 2]} for _ in range(2)],
+            "table": [{"c": "社名", "x": "操作系", "w": "内容", "p": "提供中", "refs": [3]} for _ in range(3)],
+            "watch": ["確認すること"],
+            "sources": [{"h": f"出典{i}", "n": "媒体", "d": "2026-12-30", "u": f"https://example.com/{i}"}
+                        for i in range(3)]}
+
+
+class Weekly(unittest.TestCase):
+    def ng(self, text, change, name="2027-01-01", today=TODAY):
+        data = weekly()
+        change(data)
+        errors = v.validate_weekly(data, name, today)
+        self.assertTrue(any(text in e for e in errors), errors)
+
+    def test_valid(self):
+        self.assertEqual(v.validate_weekly(weekly(), "2027-01-01", TODAY), [])
+
+    def test_shape(self):
+        self.assertTrue(v.validate_weekly([], "x", TODAY))
+        for key in weekly():
+            with self.subTest(key=key):
+                self.ng(key, lambda d: d.pop(key))
+
+    def test_period(self):
+        self.ng("7日間", lambda d: d.update({"from": "2026-12-25"}))
+        self.ng("ファイル名", lambda d: None, name="2027-01-02")
+        self.ng("未来", lambda d: None, today=date(2026, 12, 31))
+
+    def test_lists(self):
+        self.ng("points: 1件", lambda d: d["points"].pop())
+        self.ng("上限300字", lambda d: d["points"][0].update(s="あ" * 301))
+        self.ng("必須項目 c", lambda d: d["table"][0].update(c=""))
+        self.ng("HMI分類", lambda d: d["table"][0].update(x="その他"))
+        self.ng("段階", lambda d: d["table"][0].update(p="その他"))
+        self.ng("watch", lambda d: d.update(watch=[""]))
+
+    def test_references(self):
+        for value in (None, [], [0], [4], ["1"], [True]):
+            with self.subTest(value=value):
+                self.ng("refs", lambda d: d["points"][0].update(refs=value))
+        self.ng("参照されていません", lambda d: [p.update(refs=[1]) for p in d["points"]])
+
+    def test_sources(self):
+        self.ng("https", lambda d: d["sources"][0].update(u="http://example.com/"))
+        for value in ("12/30", "2027-01-02", "2026-10-01"):
+            with self.subTest(value=value):
+                self.ng("日付 d", lambda d: d["sources"][0].update(d=value))
+
+    def test_html(self):
+        self.ng("HTMLタグ", lambda d: d.update(lead="<b>x</b>"))
+
+
 class Command(Base):
     def run_main(self, text, *args):
         with tempfile.TemporaryDirectory() as folder:
@@ -224,7 +278,7 @@ class Command(Base):
             path.write_text(text, encoding="utf-8")
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
-                code = v.main([str(path), *args], today=TODAY)
+                code = v.main([str(path), "--weekly-dir", folder + "/hmi", *args], today=TODAY)
         return code, out.getvalue()
 
     def test_pass(self):
@@ -249,6 +303,13 @@ class Command(Base):
         code, out = self.run_main(json.dumps(data))
         self.assertEqual(code, 1)
         self.assertNotIn("\n::", out)
+
+    def test_weekly_violation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "2027-01-01.json").write_text("{", encoding="utf-8")
+            code, out = self.run_main(json.dumps(self.data), "--weekly-dir", folder)
+        self.assertEqual(code, 1)
+        self.assertIn("2027-01-01.json", out)
 
     def test_broken_link_is_only_a_warning(self):
         error = urllib.error.HTTPError("https://example.com/", 404, "x", {}, None)
