@@ -56,7 +56,7 @@ def photo(n):
     src = n["p"] if "k" in n else n["p"].replace("/960px-", "/500px-")
     page = "https://commons.wikimedia.org/wiki/File:" + n["p"].split("/")[-2]
     return (f'<figure><img src="{escape(src)}" alt="{escape(n["pa"])}" width="960" height="640" loading="lazy" '
-            f'onerror="this.parentNode.remove()"><figcaption>資料写真：{escape(n["pa"])}（<a href="{escape(page)}" '
+            f'onerror="this.closest(\'article\').className=\'\';this.closest(\'figure\').remove()"><figcaption>資料写真：{escape(n["pa"])}（<a href="{escape(page)}" '
             f'target="_blank" rel="noopener">{escape(n["pc"])}</a>）</figcaption></figure>')
 
 
