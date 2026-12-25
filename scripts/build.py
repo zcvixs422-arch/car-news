@@ -16,6 +16,7 @@ from string import Template
 import validate
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE_NAME = "トピックモーター"
 BASE_URL = "https://zcvixs422-arch.github.io/car-news/"
 WEEKLY_NAME = "HMI週間まとめ"
 AI_NOTE = ("公開されている記事や発表をもとに、AIが日本語でまとめたものです。"
@@ -49,13 +50,24 @@ def period(issue):
 # 以下のHTMLは site/index.html のJavaScriptが作るものと同じ形にする。
 # 片方を変えたら、もう片方も変える。
 
+def photo(n):
+    if "p" not in n:
+        return ""
+    src = n["p"] if "k" in n else n["p"].replace("/960px-", "/500px-")
+    page = "https://commons.wikimedia.org/wiki/File:" + n["p"].split("/")[-2]
+    return (f'<figure><img src="{escape(src)}" alt="{escape(n["pa"])}" width="960" height="640" loading="lazy" '
+            f'onerror="this.parentNode.remove()"><figcaption>資料写真：{escape(n["pa"])}（<a href="{escape(page)}" '
+            f'target="_blank" rel="noopener">{escape(n["pc"])}</a>）</figcaption></figure>')
+
+
 def card(n):
     hmi = f"　HMI：{escape(n['x'])}" if n.get("x") else ""
     flag = f' <span class="flag">{escape(n["f"])}</span>' if n.get("f") else ""
-    return (f'<article><div class="m"><strong>{escape(n["r"])}</strong>　{escape(n["t"])}　'
+    css = ' class="ph"' if "p" in n else ""
+    return (f'<article{css}>{photo(n)}<div class="tx"><div class="m"><strong>{escape(n["r"])}</strong>　{escape(n["t"])}　'
             f'<time datetime="{escape(n["d"])}">{month_day(n["d"])}</time>{hmi}{flag}</div>'
             f'<h3><a href="{escape(n["u"])}" target="_blank" rel="noopener">{escape(n["h"])}</a></h3>'
-            f'<p>{escape(n["s"])}</p><div class="m">{escape(n["n"])}</div></article>')
+            f'<p>{escape(n["s"])}</p><div class="m">{escape(n["n"])}</div></div></article>')
 
 
 def region_button(region, news):
@@ -107,7 +119,7 @@ def build_index(html, data):
         html = fill(html, old, new)
     collected = validate.parse_updated(data["updated"]).isoformat()
     ld = json_ld({"@context": "https://schema.org", "@type": "CollectionPage",
-                  "name": "世界の自動車ニュース", "url": BASE_URL, "inLanguage": "ja",
+                  "name": SITE_NAME, "url": BASE_URL, "inLanguage": "ja",
                   "dateModified": collected})
     return fill(html, "</head>", f'<script type="application/ld+json">{ld}</script>\n</head>')
 
@@ -152,7 +164,7 @@ def build_weekly_pages(template, base_css, issues):
             jsonld=json_ld({"@context": "https://schema.org", "@type": "Article",
                             "headline": issue["title"], "description": issue["lead"],
                             "datePublished": issue["to"], "inLanguage": "ja", "mainEntityOfPage": url,
-                            "author": {"@type": "Organization", "name": "世界の自動車ニュース", "url": BASE_URL},
+                            "author": {"@type": "Organization", "name": SITE_NAME, "url": BASE_URL},
                             "citation": [s["u"] for s in issue["sources"]]}))
     description = ("車載画面、HUD、音声操作、物理スイッチ、車載OSなど、車のHMIに関する各社の動きを"
                    "1週間ごとに比べて整理した記録。")
@@ -160,7 +172,7 @@ def build_weekly_pages(template, base_css, issues):
     items = "".join(f'<article><div class="m">{period(i)}</div><h3><a href="{i["to"]}.html">{escape(i["title"])}</a></h3>'
                     f"<p>{escape(i['lead'])}</p></article>" for i in issues)
     pages["index.html"] = template.substitute(
-        title=f"{WEEKLY_NAME}｜世界の自動車ニュース", description=description, canonical=url, og_type="website",
+        title=f"{WEEKLY_NAME}｜{SITE_NAME}", description=description, canonical=url, og_type="website",
         base_css=base_css, home="../", heading=WEEKLY_NAME, subheading=f"<p>{description}</p>",
         body=items, footer=AI_NOTE,
         jsonld=json_ld({"@context": "https://schema.org", "@type": "CollectionPage",
