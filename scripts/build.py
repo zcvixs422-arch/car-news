@@ -19,8 +19,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_NAME = "トピックモーター"
 BASE_URL = "https://zcvixs422-arch.github.io/car-news/"
 WEEKLY_NAME = "HMI週間まとめ"
-AI_NOTE = ("公開されている記事や発表をもとに、AIが日本語でまとめたものです。"
-           "重要な判断の前には元記事を確認してください。")
 
 
 def read_json(path):
@@ -160,7 +158,7 @@ def build_weekly_pages(template, base_css, issues):
             title=escape(title), description=escape(issue["lead"]), canonical=url, og_type="article",
             base_css=base_css, home="../", heading=escape(issue["title"]),
             subheading=f'<p>{WEEKLY_NAME}　<time datetime="{issue["to"]}">{period(issue)}</time></p>',
-            body=weekly_body(issue), footer=AI_NOTE,
+            body=weekly_body(issue),
             jsonld=json_ld({"@context": "https://schema.org", "@type": "Article",
                             "headline": issue["title"], "description": issue["lead"],
                             "datePublished": issue["to"], "inLanguage": "ja", "mainEntityOfPage": url,
@@ -174,7 +172,7 @@ def build_weekly_pages(template, base_css, issues):
     pages["index.html"] = template.substitute(
         title=f"{WEEKLY_NAME}｜{SITE_NAME}", description=description, canonical=url, og_type="website",
         base_css=base_css, home="../", heading=WEEKLY_NAME, subheading=f"<p>{description}</p>",
-        body=items, footer=AI_NOTE,
+        body=items,
         jsonld=json_ld({"@context": "https://schema.org", "@type": "CollectionPage",
                         "name": WEEKLY_NAME, "url": url, "inLanguage": "ja"}))
     return pages
