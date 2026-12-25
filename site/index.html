@@ -16,6 +16,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.4;font-weight:700;text-wrap:pretty;wo
 a{color:inherit}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:2px 24px;padding-block:20px 16px}.mast h1,.name{margin:0 0 4px -.1em;color:var(--link);font-family:"Mochiy Pop One","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:clamp(33px,4.6vw,52px);font-weight:400;line-height:1.25;white-space:nowrap}.mast b{font-weight:400;color:light-dark(#d9402b,#f2705c)}.name a{text-decoration:none}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}.m{color:var(--mute);font-size:14px}
+.ad{min-height:120px;padding-block:20px;text-align:center}.ad::before{content:"広告";display:block;margin-bottom:6px;color:var(--mute);font-size:12px}
 .sign{background:var(--sign);color:#fff;border-radius:8px;padding:24px 26px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff}.sign :focus-visible{outline-color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -58,6 +59,8 @@ figcaption{margin-top:4px;color:var(--mute);font-size:12px;line-height:1.5;overf
 .bar input{flex:1 1 220px}.bar button{cursor:pointer;font-weight:700}
 #list{margin-top:8px}
 </style>
+<!-- 広告の枠。入れるまで hidden のままにする(READMEの「広告を入れる」) -->
+<div class="w ad" id="ad-top" hidden></div>
 <section class="w new"><h2 id="ttl">すべてのニュース</h2>
 <div class="bar"><input id="q" type="search" placeholder="メーカーや国名で検索" aria-label="キーワード検索"><select id="topic" aria-label="話題"><option value="">すべての話題</option></select><button id="reset" type="button">絞り込みを解除</button></div>
 <p class="m" id="cnt" aria-live="polite">ニュースを読み込んでいます</p><div id="list"></div></section>
@@ -69,6 +72,7 @@ figcaption{margin-top:4px;color:var(--mute);font-size:12px;line-height:1.5;overf
 #dates{list-style:none;margin:14px 0 0;padding:0}#dates li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid light-dark(#c9cdd1,#43484c)}#dates b{font-weight:500}#dates small{display:block;font-size:14px;color:var(--mute)}
 @media(max-width:760px){.data .w{grid-template-columns:minmax(0,1fr)}}footer{padding-block:24px 40px}
 </style>
+<div class="w ad" id="ad-bottom" hidden></div>
 <section class="data"><div class="w"><div><h2>11月の新車販売、日本は3.6%減</h2><p class="m">前年同月比</p><div id="bars"></div><p class="m" style="margin-top:14px">出典：自販連・全軽自協、CPCA、Omdia、韓国産業通商部、SIAM、KBA、MarkLines、Nikkei Asia、FCAI、Auto News Asia。集計範囲は国ごとに異なり、乗用車だけの国と商用車を含む国があります。</p></div>
 <div><h2>これからの予定</h2><ul id="dates"></ul></div></div></section></main>
 <footer class="w m"><a href="hmi/">HMI週間まとめ</a></footer>
