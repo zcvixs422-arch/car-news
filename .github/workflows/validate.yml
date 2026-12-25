@@ -1,0 +1,25 @@
+name: 検査
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # mainの保護設定で、このジョブ名「validate」を必須チェックに指定する
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 検査プログラムのテスト
+        run: python3 -m unittest discover -s tests -v
+      - name: news.jsonの検査(リンク切れは警告のみ)
+        run: python3 scripts/validate.py --check-links
