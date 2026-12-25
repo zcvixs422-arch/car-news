@@ -2,7 +2,7 @@
 
 世界10地域の自動車ニュースを、日本語の短い要約で紹介するサイトです。
 
-毎朝の定期タスクが `site/news.json` を更新してPRを作ります。人が確認してmainにマージすると、GitHub Pagesに公開されます。
+毎朝の定期タスクが `site/news.json` を更新してPRを作り、検査に合格したら自動でマージします。数分でGitHub Pagesに公開されます。デザインや手順の変更は、これまでどおり人が確認してマージします。
 
 公開先: https://zcvixs422-arch.github.io/car-news/
 
@@ -42,24 +42,26 @@
    - Require a pull request before merging: オン。Required approvals は **0**
      (1以上にすると、自分のアカウントで作ったPRを自分で承認できず、マージできなくなります)
    - Require status checks to pass: オン。Add checks で `validate` を追加
-5. **自動マージをオフにする**
-   Settings → General → Pull Requests の「Allow auto-merge」がオフであることを確かめる。
-   同じ場所の「Automatically delete head branches」はオンにすると、マージ後のブランチが残りません。
+5. **マージ後のブランチを自動で消す(任意)**
+   Settings → General → Pull Requests の「Automatically delete head branches」はオンにすると、マージ後のブランチが残りません。
 6. **定期タスクを登録する**
    「`docs/daily.md` の手順に従って更新する」という内容で、毎朝のタスクを登録する。
 
-定期タスクがあなたのアカウントで動く場合、保護を設定していても、検査に合格したPRをマージする権限はあります。マージしないことは `docs/daily.md` で指示しています。
+定期タスクはあなたのアカウントの権限で動きます。マージしてよいのは毎朝の更新のPRだけだと、`docs/daily.md` の手順11で指示しています。
 
-## 毎朝の確認方法
+## 公開された内容の確認方法
 
-1. Pull requestsタブで「ニュース更新 YYYY-MM-DD」を開く。
-2. 検査 `validate` が緑であることを確かめる。
-3. 本文の「確認してほしい点」を読む。元記事を開けなかった記事と、未確定の報道は、リンク先も確かめる。
-4. Files changedで変更を見る。普段変わるのは `site/news.json` だけです。月の統計を更新した日は、`site/index.html` の見出しと出典も変わります。
-5. 問題がなければ「Merge pull request」を押す。数分で公開されます。
+毎朝の更新は自動で公開されます。内容を見たいときは、次のようにします。
 
-直したい点があるときは、マージせずに、Files changedからファイルを編集するか、PRを閉じてください。
-マージしなかったPRには、翌朝の分が追加されます。
+1. Pull requestsタブ → Closed で「ニュース更新 YYYY-MM-DD」を開く。
+2. 本文の「確認してほしい点」を読む。元記事を開けなかった記事と、未確定の報道は、リンク先も確かめる。
+3. Files changedで変更を見る。普段変わるのは `site/news.json` だけです。月の統計を更新した日は、`site/index.html` の見出しと出典も変わります。
+
+間違いがあったときは、下の「公開を取り消す方法」で消すか、前の内容に戻します。
+
+検査に合格しなかったときなどは、マージされずにPRがOpenのまま残ります。問題がなければ「Merge pull request」を押すと公開されます。押さなかった分は、翌朝の更新にまとめられます。
+
+自動の検査でわかるのは、形式、日付、件数などです。要約が元記事と合っているかまでは確かめられません。
 
 リンク切れは不合格になりません。検査のログに「警告」として出ます。
 
