@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>世界の自動車ニュース</title>
+<meta name="description" content="世界10地域の自動車ニュースを、日本語の短い要約で毎朝紹介。販売、EV、自動運転に加え、車載画面、HUD、音声操作などHMIの動きを重点的に集め、各記事から元記事へ移動できます。">
+<link rel="canonical" href="https://zcvixs422-arch.github.io/car-news/">
+<meta property="og:type" content="website"><meta property="og:title" content="世界の自動車ニュース"><meta property="og:description" content="世界10地域の自動車ニュースを、日本語の短い要約で毎朝紹介。販売、EV、自動運転に加え、車載画面、HUD、音声操作などHMIの動きを重点的に集め、各記事から元記事へ移動できます。"><meta property="og:url" content="https://zcvixs422-arch.github.io/car-news/">
 <meta name="claude:search" content="世界10地域の自動車ニュースを日本語の短い要約でまとめたニュースサイト。高速道路の案内標識から地域を選び、話題、キーワード、HMI関連だけで絞り込み、元記事へ移動できる。主要国の販売増減グラフと今後の予定も掲載。Car news digest, automotive headlines.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -71,13 +74,14 @@ header{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 72%)
 </style>
 <section class="data"><div class="w"><div><h2>11月の新車販売、東南アジアで明暗</h2><p class="m">前年同月比</p><div id="bars"></div><p class="m" style="margin-top:14px">出典：MarkLines、Nikkei Asia、FCAI、Auto News Asia。集計範囲は国ごとに異なります。</p></div>
 <div><h2>これからの予定</h2><ul id="dates"></ul></div></div></section></main>
-<footer class="w m">見出しと要約は、公開されている記事や見出し一覧をもとにAIが日本語でまとめたものです。日付は掲載日で、一部は一覧ページへのリンクです。重要な判断の前には元記事を確認してください。</footer>
+<footer class="w m">見出しと要約は、公開されている記事や見出し一覧をもとにAIが日本語でまとめたものです。日付は掲載日で、一部は一覧ページへのリンクです。重要な判断の前には元記事を確認してください。　<a href="hmi/">HMI週間まとめ</a></footer>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),U=u=>/^https:\/\//.test(u)?E(u):'#';
 const R=['日本','中国','韓国','東南アジア','インド','北米','欧州','中南米','中東・アフリカほか','オセアニア'];
 let N=[],reg='',hmi=false;const KEY='carnews-hmi';
 const MD=d=>String(d??'').slice(5).replace('-','/');
-const card=n=>`<article><div class="m"><strong>${E(n.r)}</strong>　${E(n.t)}　${E(MD(n.d))}${n.x?`　HMI：${E(n.x)}`:''}${n.f?` <span class="flag">${E(n.f)}</span>`:''}</div><h3><a href="${U(n.u)}" target="_blank" rel="noopener">${E(n.h)}</a></h3><p>${E(n.s)}</p><div class="m">${E(n.n)}</div></article>`;
+// このHTMLの形は scripts/build.py と同じにする
+const card=n=>`<article><div class="m"><strong>${E(n.r)}</strong>　${E(n.t)}　<time datetime="${E(n.d)}">${E(MD(n.d))}</time>${n.x?`　HMI：${E(n.x)}`:''}${n.f?` <span class="flag">${E(n.f)}</span>`:''}</div><h3><a href="${U(n.u)}" target="_blank" rel="noopener">${E(n.h)}</a></h3><p>${E(n.s)}</p><div class="m">${E(n.n)}</div></article>`;
 const draw=()=>{
  const q=$('q').value.trim().toLowerCase(),t=$('topic').value,on=reg||q||t||hmi;
  const L=N.filter(n=>(on||!n.k)&&(!hmi||n.x)&&(!reg||n.r===reg)&&(!t||n.t===t)&&(!q||(n.h+n.s+n.r+n.t+n.n+(n.x?'hmi'+n.x:'')).toLowerCase().includes(q))).sort((a,b)=>b.d.localeCompare(a.d));

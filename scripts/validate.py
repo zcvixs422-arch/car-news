@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""site/news.json の検査。Python標準ライブラリだけで動く。
+"""site/news.json と content/hmi/ の検査。Python標準ライブラリだけで動く。
 
 使い方:
     python scripts/validate.py                 # 検査
@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "site" / "news.json"
+DEFAULT_WEEKLY = DEFAULT_PATH.parent.parent / "content" / "hmi"
 JST = timezone(timedelta(hours=9))
 
 REGIONS = ("日本", "中国", "韓国", "東南アジア", "インド", "北米", "欧州",
@@ -28,6 +29,8 @@ TOPICS = ("販売", "経営・再編", "自動運転・AI", "EV・電池", "新�
           "政策・規制", "生産・部品")
 HMI_TYPES = ("音声・AI", "表示・HUD", "操作系", "ソフト基盤", "市場・調査")
 UNCONFIRMED = "未確定の報道"
+
+STAGES = ("提供中", "搭載予定", "展示・実演", "コンセプト", "規格・評価", "調査・市場")
 
 REQUIRED = ("d", "r", "t", "h", "s", "u", "n")
 OPTIONAL = ("k", "x", "f")
@@ -191,6 +194,83 @@ def validate(data, today):
     return errors
 
 
+def check_list(items, name, fields, low, high):
+    """文字の項目だけを持つ記録の配列を確かめる。fields は {項目: 上限の字数}。"""
+    if not isinstance(items, list) or not all(isinstance(i, dict) for i in items):
+        return [f"{name}: 配列の形が正しくありません"], []
+    errors = []
+    if not low <= len(items) <= high:
+        errors.append(f"{name}: {len(items)}件です({low}〜{high}件にしてください)")
+    for number, item in enumerate(items, 1):
+        for key, limit in fields.items():
+            if not is_text(item.get(key)):
+                errors.append(f"{name}{number}: 必須項目 {key} が空か、文字ではありません")
+            elif len(item[key]) > limit:
+                errors.append(f"{name}{number}: {key} が{len(item[key])}字です(上限{limit}字)")
+    return errors, items
+
+
+def validate_weekly(data, name, today):
+    """HMI週間まとめ1号分の違反を返す。name は拡張子を除いたファイル名。"""
+    if not isinstance(data, dict):
+        return ["形が正しくありません"]
+    errors = []
+    start, end = parse_date(data.get("from")), parse_date(data.get("to"))
+    if not start or not end:
+        errors.append("from と to をYYYY-MM-DD形式の正しい日付にしてください")
+    else:
+        if (end - start).days != 6:
+            errors.append("対象期間 from〜to は7日間にしてください")
+        if end > today:
+            errors.append("to が未来です")
+        if data["to"] != name:
+            errors.append("ファイル名を to と同じ日付にしてください")
+    for key, limit in (("title", MAX_HEADLINE), ("lead", 200)):
+        if not is_text(data.get(key)):
+            errors.append(f"必須項目 {key} が空か、文字ではありません")
+        elif len(data[key]) > limit:
+            errors.append(f"{key} が{len(data[key])}字です(上限{limit}字)")
+
+    found, points = check_list(data.get("points"), "points", {"h": 60, "s": 300}, 2, 6)
+    errors += found
+    found, table = check_list(data.get("table"), "table", {"c": 40, "x": 20, "w": 80, "p": 20}, 3, 15)
+    errors += found
+    found, sources = check_list(data.get("sources"), "sources", {"h": 60, "n": 40, "d": 10, "u": 500}, 3, 30)
+    errors += found
+
+    watch = data.get("watch")
+    if not isinstance(watch, list) or not 1 <= len(watch) <= 6 or not all(is_text(w) and len(w) <= 100 for w in watch):
+        errors.append("watch: 100字以内の文を1〜6件にしてください")
+    for number, row in enumerate(table, 1):
+        if is_text(row.get("x")) and row["x"] not in HMI_TYPES:
+            errors.append(f"table{number}: HMI分類 x「{row['x']}」は一覧にありません")
+        if is_text(row.get("p")) and row["p"] not in STAGES:
+            errors.append(f"table{number}: 段階 p「{row['p']}」は一覧にありません")
+
+    used = set()
+    for label, rows in (("points", points), ("table", table)):
+        for number, row in enumerate(rows, 1):
+            refs = row.get("refs")
+            if not isinstance(refs, list) or not refs or not all(
+                    type(r) is int and 1 <= r <= len(sources) for r in refs):
+                errors.append(f"{label}{number}: refs に出典の番号を入れてください")
+            else:
+                used.update(refs)
+    for number, source in enumerate(sources, 1):
+        if is_text(source.get("u")) and not is_https(source["u"]):
+            errors.append(f"sources{number}: URL u が https:// で始まる正しいURLではありません")
+        if is_text(source.get("d")):
+            day = parse_date(source["d"])
+            if day is None:
+                errors.append(f"sources{number}: 日付 d がYYYY-MM-DD形式の正しい日付ではありません")
+            elif end and not 0 <= (end - day).days <= MAX_AGE_HMI:
+                errors.append(f"sources{number}: 日付 d は to までの{MAX_AGE_HMI}日以内にしてください")
+        if number not in used and not errors:
+            errors.append(f"sources{number}: どこからも参照されていません")
+    errors += [f"{where}: HTMLタグは使えません" for where in find_tags(data)]
+    return errors
+
+
 def load(path):
     """(データ, 違反) を返す。"""
     def reject(value):
@@ -216,8 +296,8 @@ def check_link(url, timeout=10):
         return f"接続できません({type(error).__name__})"
 
 
-def link_warnings(data, check=check_link):
-    urls = list(dict.fromkeys(item["u"] for item in data["news"]))
+def link_warnings(items, check=check_link):
+    urls = list(dict.fromkeys(item["u"] for item in items))
     with ThreadPoolExecutor(max_workers=16) as pool:
         results = list(pool.map(check, urls))
     return [f"リンク {url}: {problem}" for url, problem in zip(urls, results) if problem]
@@ -231,6 +311,7 @@ def one_line(text):
 def main(argv=None, today=None):
     parser = argparse.ArgumentParser(description="news.json を検査します")
     parser.add_argument("path", nargs="?", default=DEFAULT_PATH)
+    parser.add_argument("--weekly-dir", default=DEFAULT_WEEKLY, help="HMI週間まとめの場所")
     parser.add_argument("--check-links", action="store_true", help="リンク切れを警告する")
     args = parser.parse_args(argv)
     today = today or datetime.now(JST).date()
@@ -238,6 +319,13 @@ def main(argv=None, today=None):
     data, errors = load(args.path)
     if not errors:
         errors = validate(data, today)
+    issues = []
+    for path in sorted(Path(args.weekly_dir).glob("*.json")):
+        issue, found = load(path)
+        if not found:
+            found = validate_weekly(issue, path.stem, today)
+        errors += [f"HMI週間まとめ {path.name}: {error}" for error in found]
+        issues.append(issue)
     if errors:
         print(f"不合格: {len(errors)}件の違反があります")
         for error in errors:
@@ -245,9 +333,10 @@ def main(argv=None, today=None):
         return 1
 
     if args.check_links:
-        for warning in link_warnings(data):
+        latest = issues[-1]["sources"] if issues else []
+        for warning in link_warnings(data["news"] + latest):
             print("警告: " + one_line(warning))
-    print(f"合格: 記事{len(data['news'])}件")
+    print(f"合格: 記事{len(data['news'])}件、HMI週間まとめ{len(issues)}号")
     return 0
 
 

@@ -23,12 +23,14 @@ jobs:
           persist-credentials: false
       - name: 検査プログラムのテスト
         run: python3 -m unittest discover -s tests
-      - name: news.jsonの検査
+      - name: データの検査
         run: python3 scripts/validate.py
+      - name: 公開用ページの組み立て
+        run: python3 scripts/build.py
       # 検査に合格したファイルを、そのまま公開用に渡す
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: site
+          path: _site
 
   deploy:
     needs: check

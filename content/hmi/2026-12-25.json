@@ -1,0 +1,33 @@
+{
+"from":"2026-12-19",
+"to":"2026-12-25",
+"title":"音声AIは「車内とクラウドの使い分け」へ",
+"lead":"今週はGMが音声AIの配信を始め、LG電子がGoogleとの協業拡大を発表した。前週までに出たボッシュと火山引擎の発表も並べると、車内のAIとクラウドのAIを使い分ける設計が3社に共通する。",
+"points":[
+{"h":"音声AIは、車内とクラウドの2段構え","s":"GMの新しいアシスタントは、通信が途切れても会話を続けられるとGoogleが説明している。ボッシュは、素早い応答が必要な処理を車内の小型言語モデルに、負荷の大きい処理をMicrosoftのクラウドに振り分ける。火山引擎も、簡単な車両操作は車内で、経路の計画などはクラウドで処理する。","refs":[1,4,5,6]},
+{"h":"比べた中で、市販車への配信を確認できたのはGMだけ","s":"GMは2027年型のキャデラック「リリック」へ、無線更新で段階的に配信を始めた。基本プランに含まれ、追加の契約はいらないと報じられている。ボッシュとLG電子はCES 2027での披露を予定するが、採用する自動車メーカーや量産の時期は示していない。火山引擎は最初の搭載車をAIVA「ME7」としたものの、発売時期は記事で確認できなかった。","refs":[2,3,4,6]},
+{"h":"Googleの技術が、別々の経路で車内に広がる","s":"GMのアシスタントは、一般的な会話にGeminiを使う。LG電子は、Android系の車載OSを組み込んだ自社の基盤で、3D描画とGeminiアプリの動作を試している。2つは別々の発表で、直接の関係は示されていない。","refs":[1,2,3]},
+{"h":"画面では、手触りで操作位置を伝える工夫","s":"AUMOVIOは、12.8インチの有機EL画面に隆起や手触りの違う面を設け、回転ノブも2つ組み込んだコックピットをCES 2027で見せる。量産の発表ではなく、設計案の段階にある。","refs":[7]}
+],
+"table":[
+{"c":"GM","x":"音声・AI","w":"OnStarの音声AI。空調などの操作、目的地の検索、機能の説明","p":"提供中","refs":[1,2]},
+{"c":"LG電子、Google","x":"ソフト基盤","w":"Android系の車載OSを使う基盤で、3D描画とGeminiを試験","p":"展示・実演","refs":[3]},
+{"c":"ボッシュ、Microsoft","x":"音声・AI","w":"声の指示を自動駐車や仕事用アプリにつなぐAIコックピット","p":"展示・実演","refs":[4,5]},
+{"c":"火山引擎、AIVA","x":"音声・AI","w":"呼びかけの言葉なしで、車内の複数の話者を聞き分ける音声AI","p":"搭載予定","refs":[6]},
+{"c":"AUMOVIO","x":"操作系","w":"触って位置がわかる有機EL画面と、2つの回転ノブ","p":"コンセプト","refs":[7]}
+],
+"watch":[
+"CES 2027(1月6〜9日)で、ボッシュとLG電子が採用メーカーや量産の時期を示すか",
+"通信が切れたとき、GMの音声AIでどの機能まで使えるのか",
+"AIVA「ME7」の発売時期と、車内のAIだけで動く機能の範囲"
+],
+"sources":[
+{"h":"GMの車載アシスタントとGeminiについての発表","n":"Google","d":"2026-12-22","u":"https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/"},
+{"h":"OnStarの音声AI、リリックへ配信開始","n":"InsideEVs","d":"2026-12-22","u":"https://insideevs.com/news/819795/gm-onstar-ai-assistant-rolling-out/"},
+{"h":"Googleとの車載ソフト協業の拡大","n":"LG電子","d":"2026-12-22","u":"https://www.lg.com/global/newsroom/news/vehicle-solutions/lg-electronics-expands-automotive-software-collaboration-with-google"},
+{"h":"Microsoftとの協業拡大についての発表","n":"ボッシュ","d":"2026-12-17","u":"https://www.bosch-presse.de/pressportal/us/en/press-release-33216.html"},
+{"h":"ボッシュとMicrosoftのAIコックピット","n":"Autocar Professional","d":"2026-12-18","u":"https://www.autocarpro.in/news/bosch-microsoft-expand-ai-powered-cockpit-collaboration-136659"},
+{"h":"豆包の車載アシスタント、車内での動作に対応","n":"毎日経済新聞(中国)","d":"2026-12-17","u":"https://www.mrjjxw.com/articles/2026-12-16/4680186.html"},
+{"h":"AUMOVIOの有機ELコックピット","n":"OLED-Info","d":"2026-12-10","u":"https://www.oled-info.com/aumovio-show-cockpit-concept-tactile-128-inch-oled-center-display-ces-2027"}
+]
+}

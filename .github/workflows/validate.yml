@@ -21,5 +21,7 @@ jobs:
           persist-credentials: false
       - name: 検査プログラムのテスト
         run: python3 -m unittest discover -s tests -v
-      - name: news.jsonの検査(リンク切れは警告のみ)
+      - name: データの検査(リンク切れは警告のみ)
         run: python3 scripts/validate.py --check-links
+      - name: 公開用ページの組み立て
+        run: python3 scripts/build.py
