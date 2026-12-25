@@ -1,7 +1,7 @@
 # 毎朝の作業手順
 
-毎朝の定期タスクは、この手順のとおりに `site/news.json` を更新し、PRを作る。
-公開するかどうかは人が決める。**mainへの直接pushと、PRのマージ(自動マージを含む)は行わない。**
+毎朝の定期タスクは、この手順のとおりに `site/news.json` を更新してPRを作り、手順11の条件をすべて満たしたらマージして公開する。
+**mainへ直接pushしない。** マージしてよいのは、この手順で作った毎朝の更新のPRだけ。
 
 ## 守ること
 
@@ -181,3 +181,23 @@ PRの本文:
 
 新しいPRは作らない。準備で切り替えたブランチにコミットしてpushし、`gh pr edit` でタイトルの日付と本文を直す。
 本文の「追加した記事」には、mainと比べて増えた記事をすべて書く。前日の分も残す。
+
+## 11. マージして公開する
+
+人の確認なしで公開されるので、マージの前に、追加した記事の数字、社名、日付、未確定の印を元記事ともう一度見比べる。
+
+次の条件を**すべて**満たしたときだけマージする。
+
+- `daily/` または `claude/daily-` で始まるブランチの、毎朝の更新のPRである。
+- mainと比べて変わったファイルが `site/news.json` だけである。手順7で統計を更新した日だけ、`site/index.html` の見出しと出典も変わってよい。
+- PRの最新のコミットで、GitHub上の検査 `validate` が合格している。終わるまで最長10分待つ。
+
+```sh
+SHA=$(git rev-parse HEAD)
+git diff --name-only origin/main...HEAD
+gh api "repos/{owner}/{repo}/commits/$SHA/check-runs" --jq '.check_runs[]|[.name,.status,.conclusion]|@tsv'
+gh api -X PUT "repos/{owner}/{repo}/pulls/<番号>/merge" -f merge_method=merge -f sha="$SHA"
+```
+
+- 1つでも満たさない場合や、マージを断られた場合は、マージせずにPRを残し、理由を報告して終える。設定を変えたり、別の方法を試したりしない。
+- マージしたら、Actionsの「公開」が成功したことを確かめる。失敗した場合は、直そうとせずに報告する。
