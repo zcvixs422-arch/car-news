@@ -64,6 +64,40 @@ class Valid(Base):
         self.ok()
 
 
+class Photo(Base):
+    def setUp(self):
+        super().setUp()
+        self.item.update(p="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Car_%281%29.jpg/960px-Car_%281%29.jpg",
+                         pa="車", pc="撮影者／CC BY-SA 4.0")
+
+    def test_valid(self):
+        for credit in ("撮影者／CC0", "A B／CC BY 2.0", "A／CC BY-SA 3.0 de", "A／パブリックドメイン"):
+            self.item["pc"] = credit
+            self.ok()
+
+    def test_all_three_are_needed(self):
+        for key in ("p", "pa", "pc"):
+            kept = self.item.pop(key)
+            self.ng("3つとも")
+            self.item[key] = kept
+
+    def test_source(self):
+        for url in ("https://example.com/car.jpg", self.item["p"].replace("https", "http"),
+                    self.item["p"].replace("960px", "500px"), self.item["p"] + "?x=1",
+                    self.item["p"].replace("/commons/", "/en/")):
+            self.item["p"] = url
+            self.ng("写真 p")
+
+    def test_license(self):
+        for credit in ("撮影者", "／CC0", "A／CC BY-NC 4.0", "A／CC BY-ND 4.0", "A／All rights reserved"):
+            self.item["pc"] = credit
+            self.ng("写真 pc")
+
+    def test_length(self):
+        self.item["pa"] = "あ" * 41
+        self.ng("写真 pa")
+
+
 class Fields(Base):
     def test_required(self):
         for key in v.REQUIRED:
