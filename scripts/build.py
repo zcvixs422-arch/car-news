@@ -39,6 +39,11 @@ def japanese_date(iso, year=True):
     return (f"{y}年" if year else "") + f"{m}月{d}日"
 
 
+def as_of(updated):
+    """収集日時から画面用の日付を作る。site/index.html のJavaScriptと同じ書き方にする。"""
+    return re.sub(r"^\d+年(\d+月\d+日).*$", r"\1 時点", updated)
+
+
 def period(issue):
     same_year = issue["from"][:4] == issue["to"][:4]
     return f"{japanese_date(issue['from'])}〜{japanese_date(issue['to'], year=not same_year)}"
@@ -100,7 +105,7 @@ def build_index(html, data):
     top = sorted((n for n in news if "k" in n), key=lambda n: n["k"])
     rest = sorted((n for n in news if "k" not in n), key=lambda n: n["d"], reverse=True)
     parts = {
-        '<span id="upd"></span>': f'<span id="upd">{escape(data["updated"])}に収集</span>',
+        '<span id="upd"></span>': f'<span id="upd">{escape(as_of(data["updated"]))}</span>',
         '<div id="regions" aria-label="地域で絞り込む"></div>':
             '<div id="regions" aria-label="地域で絞り込む">'
             + "".join(region_button(r, news) for r in validate.REGIONS) + "</div>",

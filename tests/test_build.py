@@ -55,6 +55,11 @@ class Build(unittest.TestCase):
             self.assertIn(n["u"], page.links)
         self.assertNotIn("読み込んでいます", page.text)
 
+    def test_collected_date_is_shown_without_year_and_time(self):
+        self.assertEqual(build.as_of("2027年1月5日 7時ごろ"), "1月5日 時点")
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'<span id="upd">{build.as_of(self.data["updated"])}</span>', html)
+
     def test_weekly_pages(self):
         listing = self.page("hmi/index.html")
         for issue in self.issues:
