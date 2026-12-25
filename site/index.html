@@ -98,7 +98,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#hmi'){setH(true);draw()}
 $('q').addEventListener('input',draw);$('topic').addEventListener('change',draw);
 $('reset').addEventListener('click',()=>{reg='';setH(false);if(location.hash==='#hmi')location.hash='';$('q').value='';$('topic').value='';draw()});
 fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
- N=D.news;$('upd').textContent=D.updated+'に収集';
+ N=D.news;$('upd').textContent=D.updated.replace(/^\d+年(\d+月\d+日).*$/,'$1 時点');
  $('regions').innerHTML=R.map(r=>`<button type="button" data-r="${r}" aria-pressed="false"><span>${r}</span><b>${N.filter(n=>n.r===r).length}</b></button>`).join('');
  $('topic').insertAdjacentHTML('beforeend',[...new Set(N.map(n=>n.t))].map(t=>`<option>${E(t)}</option>`).join(''));
  $('lead').innerHTML=N.filter(n=>n.k).sort((a,b)=>a.k-b.k).map(card).join('');
