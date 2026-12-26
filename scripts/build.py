@@ -17,7 +17,7 @@ import validate
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_NAME = "トピックモーター"
-BASE_URL = "https://zcvixs422-arch.github.io/car-news/"
+BASE_URL = "https://topicmotor.github.io/"
 WEEKLY_NAME = "HMI週間まとめ"
 
 
