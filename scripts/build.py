@@ -74,10 +74,9 @@ def card(n):
 
 
 def region_button(region, news):
-    count = sum(n["r"] == region for n in news)
-    disabled = "" if count else " disabled"
+    disabled = "" if any(n["r"] == region for n in news) else " disabled"
     return (f'<button type="button" data-r="{region}" aria-pressed="false"{disabled}>'
-            f"<span>{region}</span><b>{count}</b></button>")
+            f"<span>{region}</span></button>")
 
 
 def bar_row(name, value):
@@ -109,11 +108,9 @@ def build_index(html, data):
         '<div id="regions" aria-label="地域で絞り込む"></div>':
             '<div id="regions" aria-label="地域で絞り込む">'
             + "".join(region_button(r, news) for r in validate.REGIONS) + "</div>",
-        "</small></span><b></b></button>":
-            f"</small></span><b>{sum('x' in n for n in news)}</b></button>",
         'aria-label="主要ニュース"></section>':
             'aria-label="主要ニュース">' + "".join(map(card, top)) + "</section>",
-        "ニュースを読み込んでいます</p>": f"{len(rest)}件を新しい順に表示</p>",
+        "ニュースを読み込んでいます</p>": "新しい順に表示</p>",
         '<div id="list"></div>': '<div id="list">' + "".join(map(card, rest)) + "</div>",
         '<div id="bars"></div>': '<div id="bars">' + "".join(bar_row(*b) for b in data["bars"]) + "</div>",
         '<ul id="dates"></ul>': '<ul id="dates">' + "".join(map(date_row, data["dates"])) + "</ul>",
