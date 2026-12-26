@@ -4,9 +4,9 @@
 
 毎朝の定期タスクが `site/news.json` を更新してPRを作り、検査に合格したら自動でマージします。数分でGitHub Pagesに公開されます。デザインや手順の変更は、これまでどおり人が確認してマージします。
 
-公開先: https://zcvixs422-arch.github.io/car-news/
+公開先: https://topicmotor.github.io/
 
-週に1回、車のHMIの動きを比べる「HMI週間まとめ」も公開します: https://zcvixs422-arch.github.io/car-news/hmi/
+週に1回、車のHMIの動きを比べる「HMI週間まとめ」も公開します: https://topicmotor.github.io/hmi/
 
 ## ファイル
 
@@ -78,7 +78,7 @@
 
 GoogleやBingの検索に載ることが、AIの回答で紹介される前提になります。最初に1回だけ行います。登録しても、必ず載るとは限りません。
 
-1. [Google Search Console](https://search.google.com/search-console) を開き、「URLプレフィックス」に `https://zcvixs422-arch.github.io/car-news/` を入れる。
+1. [Google Search Console](https://search.google.com/search-console) を開き、「URLプレフィックス」に `https://topicmotor.github.io/` を入れる。
 2. 所有権の確認で「HTMLタグ」を選び、表示されたタグを `site/index.html` の `<head>` の中に加えるPRを作ってマージする。
 3. 公開されたら「確認」を押す。
 4. 「サイトマップ」に `sitemap.xml` を入れて送信する。
@@ -99,7 +99,7 @@ GoogleやBingの検索に載ることが、AIの回答で紹介される前提�
 
 - 広告サービスの審査を受ける。Google AdSenseは参加無料で、18歳以上、独自性のある内容などの条件がある
 - 広告とCookieについて説明する、プライバシーポリシーのページを加える
-- 独自ドメインを用意する(おすすめ)。AdSenseの `ads.txt` はドメインの一番上に置くもので、今の `github.io/car-news/` の中には置けない
+- 独自ドメインを用意する(おすすめ)。AdSenseの `ads.txt` は住所の一番上に置くもので、今の `topicmotor.github.io` でも置ける場所はあるが、`github.io` の住所のまま審査に申し込めるかは確かめていない
 - GitHub Pagesは、オンラインビジネスのための無料の置き場所としては使えない。広告収入が主な目的になる場合は、ほかの公開先に移す
 
 ## 公開を取り消す方法
